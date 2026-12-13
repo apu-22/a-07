@@ -9,11 +9,15 @@
     "lint": "eslint"
   },
   "dependencies": {
+    "@better-auth/drizzle-adapter": "^1.7.30",
     "@better-auth/mongo-adapter": "^1.7.12",
     "@heroui/react": "^3.2.6",
     "@heroui/styles": "^3.2.6",
     "better-auth": "^1.7.12",
+    "dotenv": "^18.0.10",
+    "drizzle-orm": "^0.45.4",
     "mongodb": "^7.7.0",
+    "mysql2": "^3.26.6",
     "next": "16.4.3",
     "react": "19.3.0",
     "react-dom": "19.3.0",
@@ -27,6 +31,7 @@
     "@types/react-dom": "^19",
     "babel-plugin-react-compiler": "1.0.0",
     "daisyui": "^5.7.50",
+    "drizzle-kit": "^0.31.11",
     "eslint": "^9",
     "eslint-config-next": "16.4.3",
     "tailwindcss": "^4",

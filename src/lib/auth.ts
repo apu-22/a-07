@@ -1,9 +1,13 @@
-import { betterAuth } from "better-auth";
-import { MongoClient } from "mongodb";
-import { mongodbAdapter } from "@better-auth/mongo-adapter";
+import { betterAuth } from "better-auth/minimal";
+// import { MongoClient } from "mongodb";
+// import { mongodbAdapter } from "@better-auth/mongo-adapter";
+import {db} from "@/lib/db";
+import { drizzleAdapter } from "@better-auth/drizzle-adapter";
 
-const client = new MongoClient(process.env.BETTER_AUTH_MONGODB_URL as string);
-const db = client.db("Bazer-Dor");
+import * as schema from "@/lib/db/auth-schema";
+
+// const client = new MongoClient(process.env.BETTER_AUTH_MONGODB_URL as string);
+// const db = client.db("Bazer-Dor");
 
 export const auth = betterAuth({
     emailAndPassword: {
@@ -19,7 +23,11 @@ export const auth = betterAuth({
             clientSecret: process.env.BETTER_AUTH_GITHUB_SECRET_KEY as string,
         },
     },
-    database: mongodbAdapter(db, {
-        client,
-    }),
+    // database: mongodbAdapter(db, {
+    //     client,
+    // }),
+    database: drizzleAdapter(db,{
+        provider: "mysql",
+        schema,
+    })
 });
